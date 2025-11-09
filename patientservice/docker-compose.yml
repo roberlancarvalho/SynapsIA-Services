@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  # Banco de dados para o Patient Service
+  postgres-patient-db:
+    image: postgres:15 # Uma versão moderna e estável
+    container_name: synapsia-postgres-patient
+    environment:
+      POSTGRES_DB: synapsia_patients_db  # Nome do banco
+      POSTGRES_USER: synapsia_user
+      POSTGRES_PASSWORD: synapsia_pass
+    ports:
+      - "5434:5432" # Expõe a porta padrão do Postgres no seu localhost
+    volumes:
+      - patient_db_data:/var/lib/postgresql/data
+
+volumes:
+  patient_db_data: # Volume nomeado para persistir os dados
+    driver: local
